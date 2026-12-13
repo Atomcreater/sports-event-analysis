@@ -3,9 +3,9 @@ from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
-import telegram_bot
-import ucl_lineups
-import ucl_squad_model
+from sports_analysis.telegram import telegram_bot
+from sports_analysis.football import ucl_lineups
+from sports_analysis.football import ucl_squad_model
 
 
 class UclLineupTests(TestCase):

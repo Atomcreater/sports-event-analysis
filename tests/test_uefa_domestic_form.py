@@ -3,8 +3,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from clubs import club_key
-from uefa_domestic_form import blend_rates, domestic_results, external_form, recent_form
+from sports_analysis.football.clubs import club_key
+from sports_analysis.football.uefa_domestic_form import blend_rates, domestic_results, external_form, recent_form
 
 
 class UefaDomesticFormTests(unittest.TestCase):
@@ -45,9 +45,9 @@ class UefaDomesticFormTests(unittest.TestCase):
             result("3", "nor.1", "2026-12-09T16:00Z"),
             result("4", "nor.1", "2026-12-07T16:00Z", "STATUS_SCHEDULED"),
         ]}
-        with patch("espn_odds.match_summary", return_value={"header": {"competitions": [match]}}), \
-             patch("espn_odds.team_schedule", return_value=schedule), \
-             patch("bot_assistant.choose_domestic_league", return_value="nor.1") as qwen:
+        with patch("sports_analysis.odds.espn_odds.match_summary", return_value={"header": {"competitions": [match]}}), \
+             patch("sports_analysis.odds.espn_odds.team_schedule", return_value=schedule), \
+             patch("sports_analysis.telegram.bot_assistant.choose_domestic_league", return_value="nor.1") as qwen:
             data = external_form(args, ["Viking"])
         self.assertEqual(data, {"Viking": ([(date(2026, 12, 5), 3)], "Norwegian Eliteserien")})
         self.assertEqual(list(qwen.call_args.args[1]), ["nor.1"])

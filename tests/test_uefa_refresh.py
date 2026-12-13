@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
-import epl
+from sports_analysis.football import epl
 
 
 class UefaRefreshTests(unittest.TestCase):

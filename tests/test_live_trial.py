@@ -5,9 +5,9 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import Mock, patch
 
-import live_trial
-import nhl
-import telegram_bot as telegram
+from sports_analysis.journals import live_trial
+from sports_analysis.hockey import nhl
+from sports_analysis.telegram import telegram_bot as telegram
 
 
 class LiveTrialTests(TestCase):

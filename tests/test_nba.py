@@ -4,11 +4,11 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from analysis_cache import AnalysisCache
-import espn_odds
-import bet_trial
-import nba
-import telegram_bot as telegram
+from sports_analysis.telegram.analysis_cache import AnalysisCache
+from sports_analysis.odds import espn_odds
+from sports_analysis.journals import bet_trial
+from sports_analysis.basketball import nba
+from sports_analysis.telegram import telegram_bot as telegram
 
 
 def event(start, status="STATUS_SCHEDULED", completed=False):

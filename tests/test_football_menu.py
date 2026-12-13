@@ -3,7 +3,7 @@ from datetime import date
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from telegram_bot import Bot, FOOTBALL_GROUP_BY_LEAGUE, LEAGUES
+from sports_analysis.telegram.telegram_bot import Bot, FOOTBALL_GROUP_BY_LEAGUE, LEAGUES
 
 
 class FootballMenuTest(unittest.TestCase):

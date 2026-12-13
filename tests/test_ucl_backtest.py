@@ -4,10 +4,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from clubs import club_key
-from epl import Match
-from ucl_archive import corner_history, parse_summary
-from ucl_backtest import build_rows
+from sports_analysis.football.clubs import club_key
+from sports_analysis.football.epl import Match
+from sports_analysis.football.ucl_archive import corner_history, parse_summary
+from sports_analysis.backtests.ucl_backtest import build_rows
 
 
 class UclBacktestTests(TestCase):

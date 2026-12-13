@@ -6,8 +6,8 @@ from threading import Lock
 from unittest import TestCase
 from unittest.mock import Mock, patch
 
-import bet_trial as journal
-from telegram_bot import Bot, Match
+from sports_analysis.journals import bet_trial as journal
+from sports_analysis.telegram.telegram_bot import Bot, Match
 
 
 class JournalTests(TestCase):

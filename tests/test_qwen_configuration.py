@@ -3,8 +3,8 @@ from datetime import date
 import unittest
 from unittest.mock import patch
 
-import bet_receipt
-import bot_assistant
+from sports_analysis.journals import bet_receipt
+from sports_analysis.telegram import bot_assistant
 
 
 class QwenConfigurationTests(unittest.TestCase):

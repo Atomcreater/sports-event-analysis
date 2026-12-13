@@ -4,9 +4,9 @@ from dataclasses import replace
 import unittest
 from unittest.mock import patch
 
-import bookmaker_odds
-import cup_model
-import telegram_bot as telegram
+from sports_analysis.odds import bookmaker_odds
+from sports_analysis.football import cup_model
+from sports_analysis.telegram import telegram_bot as telegram
 
 
 class ExtendedFootballMarketsTests(unittest.TestCase):

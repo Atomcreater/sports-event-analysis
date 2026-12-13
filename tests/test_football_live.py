@@ -5,10 +5,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-import bot_assistant
-import espn_odds
-import football_live
-import telegram_bot as telegram
+from sports_analysis.telegram import bot_assistant
+from sports_analysis.odds import espn_odds
+from sports_analysis.football import football_live
+from sports_analysis.telegram import telegram_bot as telegram
 
 
 class FootballLiveTests(unittest.TestCase):

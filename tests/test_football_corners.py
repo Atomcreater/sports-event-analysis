@@ -3,8 +3,8 @@ from datetime import date
 from types import SimpleNamespace
 import unittest
 
-import epl
-import football_corners
+from sports_analysis.football import epl
+from sports_analysis.football import football_corners
 
 
 class FootballCornersTests(unittest.TestCase):

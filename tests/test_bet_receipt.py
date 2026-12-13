@@ -4,8 +4,8 @@ from decimal import Decimal
 from unittest import TestCase
 from unittest.mock import patch
 
-import bet_receipt as receipt
-from bet_trial import MSK
+from sports_analysis.journals import bet_receipt as receipt
+from sports_analysis.journals.bet_trial import MSK
 
 
 class CouponVisionTests(TestCase):
@@ -61,7 +61,7 @@ class ExpressValueTests(TestCase):
 
     def test_draft_rejected_but_placed_coupon_can_be_logged(self):
         from types import SimpleNamespace
-        import telegram_bot as telegram
+        from sports_analysis.telegram import telegram_bot as telegram
 
         now = datetime(2026, 12, 10, 12, tzinfo=MSK)
         leg = SimpleNamespace(market="H", odds=Decimal("1.12"))

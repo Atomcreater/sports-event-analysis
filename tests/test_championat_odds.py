@@ -1,8 +1,8 @@
 import unittest
 from datetime import datetime, timedelta
 
-from championat_odds import MSK, prices_from_html
-from telegram_bot import Match
+from sports_analysis.odds.championat_odds import MSK, prices_from_html
+from sports_analysis.telegram.telegram_bot import Match
 
 
 class ChampionatOddsTest(unittest.TestCase):

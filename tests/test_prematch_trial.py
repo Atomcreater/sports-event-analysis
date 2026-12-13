@@ -5,8 +5,8 @@ from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
-import prematch_trial as trial
-from telegram_bot import Match
+from sports_analysis.journals import prematch_trial as trial
+from sports_analysis.telegram.telegram_bot import Match
 
 
 class PrematchTrialTests(TestCase):

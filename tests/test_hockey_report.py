@@ -4,8 +4,8 @@ from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 
-import nhl
-from hockey_report import hockey_report
+from sports_analysis.hockey import nhl
+from sports_analysis.hockey.hockey_report import hockey_report
 
 
 class HockeyReportTests(TestCase):
@@ -52,12 +52,12 @@ class HockeyReportTests(TestCase):
         forecast = {"rates": ((.373, .163, .464), .554, .231, .3), "league": "НХЛ",
                     "context": "", "form_label": None, "total_label": None}
         candidates = []
-        with patch("hockey_report.match_prices", return_value=({("away", 1.5): (1.23, "БК")}, "")):
+        with patch("sports_analysis.hockey.hockey_report.match_prices", return_value=({("away", 1.5): (1.23, "БК")}, "")):
             report = hockey_report(game, forecast, on_candidates=candidates.append)
             self.assertIn("Нет подходящей ставки.", report)
             self.assertIn("кэф 1.23", report)
         self.assertEqual(candidates, [[]])
-        with patch("hockey_report.match_prices", return_value=({}, "Линия временно недоступна.")):
+        with patch("sports_analysis.hockey.hockey_report.match_prices", return_value=({}, "Линия временно недоступна.")):
             report = hockey_report(game, forecast)
         self.assertIn("Котировки для оценки недоступны", report)
         self.assertIn("Тотал 5,5", report)
@@ -69,7 +69,7 @@ class HockeyReportTests(TestCase):
                     "context": "", "form_label": None, "total_label": None}
         first, groups = [], []
         prices = {("away", 1.5): (1.55, "БК"), "over": (2.05, "БК")}
-        with patch("hockey_report.match_prices", return_value=(prices, "")):
+        with patch("sports_analysis.hockey.hockey_report.match_prices", return_value=(prices, "")):
             report = hockey_report(game, forecast, on_pick=first.append, on_candidates=groups.append)
         self.assertEqual(first[0], groups[0][0])
         self.assertEqual(len(groups[0]), 2)
@@ -78,7 +78,7 @@ class HockeyReportTests(TestCase):
         self.assertIn("EV", report)
 
     def test_nhl_alternative_total_requires_regulation_price_and_ev(self):
-        import khl_odds
+        from sports_analysis.odds import khl_odds
 
         bundle = {"game": {"id": 1}, "league": {"id": 57},
                   "bookmakers": [{"name": "БК", "bets": [
@@ -97,14 +97,14 @@ class HockeyReportTests(TestCase):
                     "alternative_totals": {"total_over_6.5": .39, "total_under_6.5": .61,
                                            "total_over_7.5": .25, "total_under_7.5": .75}}
         picks = []
-        with patch("hockey_report.match_prices", return_value=(prices, "")):
+        with patch("sports_analysis.hockey.hockey_report.match_prices", return_value=(prices, "")):
             report = hockey_report(game, forecast, on_candidates=picks.extend)
         self.assertEqual([pick.key for pick in picks], ["total_under_6.5"])
         self.assertIn("6,5 · меньше", report)
 
     def test_quarter_lines_account_for_partial_settlement_and_rank_by_ev(self):
-        from bet_trial import Result, settle
-        from hockey_report import eligible_picks, margin_distribution, quoted_hockey_markets
+        from sports_analysis.journals.bet_trial import Result, settle
+        from sports_analysis.hockey.hockey_report import eligible_picks, margin_distribution, quoted_hockey_markets
 
         base = {"rates": ((.50, .20, .30), .55, .28, .16),
                 "total_rate": 5.85, "spread_rates": (3.10, 2.75)}
@@ -130,7 +130,7 @@ class HockeyReportTests(TestCase):
         self.assertAlmostEqual(total[0], predicted)
 
     def test_khl_provider_keeps_varied_regulation_lines(self):
-        import khl_odds
+        from sports_analysis.odds import khl_odds
 
         bundle = {"game": {"id": 9}, "league": {"id": 35},
                   "bookmakers": [{"name": "Проверка", "bets": [
@@ -145,7 +145,7 @@ class HockeyReportTests(TestCase):
         self.assertEqual(set(prices), {("home", -2.25), ("away", 2.25), "total_over_5.25", "total_under_6"})
 
     def test_first_recommendation_prefers_ev_over_win_probability(self):
-        from hockey_report import best_pick
+        from sports_analysis.hockey.hockey_report import best_pick
 
         p = {"under": .75, ("away", 2.5): .66}
         odds = {"under": (1.45, "БК"), ("away", 2.5): (1.75, "БК")}

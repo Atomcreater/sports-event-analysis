@@ -3,8 +3,8 @@ from datetime import datetime, timedelta
 from unittest import TestCase
 from unittest.mock import Mock, patch
 
-import bet_trial
-import telegram_bot as telegram
+from sports_analysis.journals import bet_trial
+from sports_analysis.telegram import telegram_bot as telegram
 
 
 class AssistantTests(TestCase):

@@ -46,6 +46,17 @@ flowchart LR
 | Telegram Bot API, SQLite | Интерфейс прогнозов и локальные журналы экспериментов |
 | unittest | 92 автоматических теста, проверенных из свежего клона |
 
+## Где искать код
+
+| Каталог | Назначение |
+| --- | --- |
+| [`sports_analysis/football`](sports_analysis/football/) | Модель голов, футбольные турниры, составы и признаки матча |
+| [`sports_analysis/hockey`](sports_analysis/hockey/) и [`basketball`](sports_analysis/basketball/) | Модели и отчёты по хоккею и баскетболу |
+| [`sports_analysis/odds`](sports_analysis/odds/) | Адаптеры источников котировок |
+| [`sports_analysis/backtests`](sports_analysis/backtests/) | Сценарии исторической проверки моделей |
+| [`sports_analysis/telegram`](sports_analysis/telegram/) и [`journals`](sports_analysis/journals/) | Telegram-интерфейс и локальные журналы прогнозов |
+| [`tests`](tests/) | Автоматические тесты |
+
 ## Быстрый запуск
 
 Требуется Python 3.10+.

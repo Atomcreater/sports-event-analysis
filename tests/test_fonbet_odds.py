@@ -2,8 +2,8 @@ import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
-from fonbet_odds import live_quotes, market_prices, prices_from_feed
-from telegram_bot import Match
+from sports_analysis.odds.fonbet_odds import live_quotes, market_prices, prices_from_feed
+from sports_analysis.telegram.telegram_bot import Match
 
 
 class FonbetOddsTest(unittest.TestCase):

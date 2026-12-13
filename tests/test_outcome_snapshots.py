@@ -6,8 +6,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from analysis_cache import AnalysisCache
-import telegram_bot as telegram
+from sports_analysis.telegram.analysis_cache import AnalysisCache
+from sports_analysis.telegram import telegram_bot as telegram
 
 
 class OutcomeSnapshotsTests(unittest.TestCase):
